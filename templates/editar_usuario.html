@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block contenido %}
+<link rel="stylesheet" href="../static/styles.css">
+<main class="main-container">
+
+   <div class="formulario">
+        <form method="POST">
+    <h1>Editar Usuario</h1>
+            <div class="form-group">
+                <i class="fas fa-user icon"></i>
+            <input type="text" name="nombre" value="{{ usuario.nombre }}" required>
+            </div>
+            <div class="form-group">
+                <i class="fas fa-user icon"></i>
+            <input type="text" name="apellido" value="{{ usuario.apellido }}" required>
+            </div>
+            <div class="form-group">
+                <i class="fas fa-envelope icon"></i>
+            <input type="email" name="email" value="{{ usuario.email }}" required>
+            </div>
+            <div class="form-group">
+                <i class="fas fa-phone icon"></i>
+            <input type="text" name="telefono" value="{{ usuario.telefono }}" pattern="\d{10}" title="10 dígitos" required>
+            </div>
+            <button class="btn" type="submit">Actualizar</button>
+        </form>
+    </div>
+    
+    <a href="/usuarios" class="btn">Volver a Usuarios</a>
+
+</main>
+
+
+<footer>
+    <p>&copy; 2025 Nombre de la Empresa. Todos los derechos reservados.</p>
+</footer>
+{% endblock %}

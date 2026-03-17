@@ -1,0 +1,22 @@
+{% extends "base.html" %} {% block contenido %}
+<link rel="stylesheet" href="../static/styles.css">
+<main class="main-container">
+    
+    <header id="inicio" class="hero-section">
+
+        <video class="video" autoplay muted loop>
+
+            <source src="{{ url_for ('static', filename='/video.mp4') }}" type="video/mp4">
+            
+            </video>
+
+        <h1>Bienvenido {{ usuario }} a Nuestra Librería.</h1>
+        <p>Para registrar usuarios libros o ventas, por favor utilicen las opciones disponibles en el menú de la barra de navegación.</p>
+ 
+    </header>
+
+</main>
+
+
+
+{% endblock %}

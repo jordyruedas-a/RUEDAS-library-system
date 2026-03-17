@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Recibo de Venta</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+    list-style: none;
+}
+
+.invoice {
+    max-width: 800px;
+    margin: 50px auto;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
+    list-style: none;
+}
+
+.invoice-header {
+    position: relative;
+    height: 150px;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, #4a90e2, #9013fe);
+    clip-path: polygon(0 0, 100% 0, 100% 50%, 0 100%);
+}
+
+.invoice-content {
+    position: relative;
+    top: -50px;
+    max-width: 700px;
+    margin: auto;
+    list-style: none;
+}
+
+.row {
+    display: flex;
+}
+
+.col-left {
+    width: 65%;
+    ;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.logo img {
+    max-width: 150px;
+}
+
+h2 {
+    font-size: 17px;
+}
+
+.data-client {
+    margin: 20px;
+}
+
+.data-client h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+    list-style: none;
+}
+
+.date-numer {
+    display: flex;
+    justify-content: space-between;
+}
+
+.table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+}
+
+.table th {
+    background: #333;
+    color: #fff;
+}
+
+.table th,
+.table td {
+    border: 1px solid #333;
+    padding: 10px;
+    text-align: left;
+}
+
+.summary {
+    margin: 20px;
+}
+
+.totals {
+    margin: 20px;
+    text-align: right;
+    list-style: none;
+}
+
+.totals ul li {
+    list-style: none;
+    margin: 5px 0;
+    list-style: none;
+}
+
+.invoice-footer {
+    position: relative;
+    height: 150px;
+    margin-top: 40px;
+    list-style: none;
+}
+
+.company {
+    padding: 0 20px 20px 20px;
+    line-height: normal;
+    color: #000;
+    list-style: none;
+}
+
+.signature {
+    text-align: center;
+    margin-top: 20px 0;
+    list-style: none;
+}
+
+.bussiness-info {
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 30px;
+    list-style: none;
+    color: #000;
+}
+
+.bussiness-info,
+.client {
+    padding: 0;
+    list-style: none;
+    line-height: 1.5;
+    list-style: none;
+}
+
+.bussiness-info ul li {
+    list-style: none;
+}
+</style>
+
+
+</head>
+<body>
+            
+        <!-- Contenido -->
+        
+        <div class="invoice">
+            <header class="invoice-header">
+                <div class="hero-background"></div>
+        </header>
+
+        <div class="invoice-content">
+             <div class="row">
+                <div class="col-left"></div>
+                        <div class="header-content">
+                <div class="logo">
+<img src='../static/logo.png' alt="Logo Empresa">
+                <h2>Nombre de la Empresa</h2>
+            </div>
+        </div>
+
+
+            <!-- Datos del cliente -->
+            <section class="data-client">
+                <h3>DATOS DEL CLIENTE</h3>
+                <ul class="client">
+                    <li><strong>Nombre:</strong> {{ usuario.nombre }} {{ usuario.apellido }}</li>
+                    <li><strong>Teléfono:</strong> {{ usuario.telefono }}</li>
+                    <li><strong>Correo:</strong> {{ usuario.email }}</li>
+                </ul>
+            </section>
+
+            <!-- Detalles de venta -->
+            <section class="date-number">
+                <p><strong>Número:</strong> {{ venta._id }}</p>
+                <p><strong>Fecha:</strong> {{ venta.fecha.strftime('%d/%m/%Y %H:%M:%S') }}</p>
+            </section>
+
+            <!-- Tabla de productos -->
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Concepto</th>
+                        <th>Cantidad</th>
+                        <th>Precio</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for libro in venta.libros %}
+                    <tr>
+                        <td>Libro: {{ libros_info[loop.index0].titulo }}</td>
+                        <td>{{ libro.cantidad }}</td>
+                        <td>${{ libro.precio_unitario }}</td>
+                        <td>${{ libro.precio_unitario * libro.cantidad }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+           <div class="summary">
+                <p><strong>Forma de pago:</strong>Efectivo</p>
+            </div>
+
+            <!-- Totales -->
+            <section class="totals">
+                <ul class="total">
+                    <li><strong>Total:</strong> ${{ venta.total }}</li>
+                    <li><strong>Pago:</strong> ${{ venta.monto_pagado }}</li>
+                    <li><strong>Cambio:</strong> ${{ venta.cambio }}</li>
+                </ul>
+            </section>
+
+            <!-- Pie de página -->
+            <footer class="invoice-footer">
+                <div class="company">
+                    <div class="signature">
+                        <hr class="line">
+                    </div>
+                    <ul class="business-info"></ul>
+                        <li>Nombre de la Empresa. {{ venta.fecha.year }} © Todos los Derechos Reservados</li>
+                        <li>Dirección de la Empresa</li>
+                        <li>correo@empresa.com</li>
+                        <li>Teléfono: 1234567890</li>
+                    
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    
+</body>
+</html>

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block contenido %}
+<link rel="stylesheet" href="../static/styles.css">
+<main class="main-container">
+
+    <h1>Gestión de Usuarios</h1>
+    
+    <div class="formulario">
+        <h2>Agregar Usuario</h2>
+        <form method="POST">
+            <div class="form-group">
+                <i class="fas fa-user icon"></i>
+            <input type="text" name="nombre" placeholder="Nombre(s)" required>
+            </div>
+            <div class="form-group">
+                <i class="fas fa-user icon"></i>
+            <input type="text" name="apellido" placeholder="Apellido(s)" required>
+            </div>
+            <div class="form-group">
+                <i class="fas fa-envelope icon "></i>
+            <input type="email" name="email" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+                <i class="fas fa-phone icon"></i>
+            <input type="text" name="telefono" placeholder="Teléfono" pattern="\d{10}" title="10 dígitos" required>
+            </div>
+
+            <button class="btn" type="submit">Guardar</button>
+        </form>
+    </div>
+    
+    <h2>Listado de Usuarios</h2>
+            <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Email</th>
+                <th>Teléfono</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for usuario in usuarios %}
+            <tr>
+                <td>{{ usuario._id }}</td>
+                <td>{{ usuario.nombre }}</td>
+                <td>{{ usuario.apellido }}</td>
+                <td>{{ usuario.email }}</td>
+                <td>{{ usuario.telefono }}</td>
+                <td>
+                    <a href="/editar_usuario/{{ usuario._id }}" class="btn" class="editar">Editar</a>
+                    <a href="/eliminar_usuario/{{ usuario._id }}" class="btn" onclick="return confirmarEliminacion()" class="eliminar">Eliminar</a>
+                </td>
+            </tr>
+
+            {% endfor %}
+        </tbody>
+    </table>
+</main>
+<footer>
+    <p>&copy; 2025 Nombre de la Empresa. Todos los derechos reservados.</p>
+</footer>
+{% endblock %}

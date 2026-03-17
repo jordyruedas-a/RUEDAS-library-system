@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block contenido %}
+<link rel="stylesheet" href="../static/styles.css">
+<main class="main-container">
+
+    <div class="formulario">
+        <form method="POST">
+           <h1>Editar Libro</h1>
+            <div class="form-group">
+                <i class="fa fa-book icon"></i>
+            <input type="text" name="titulo" value="{{ libro.titulo }}" required>
+            </div>
+            <div class="form-group">
+                <i class="fa fa-address-card icon"></i>
+            <input type="text" name="autor" value="{{ libro.autor }}" required>
+            </div>
+            <div class="form-group">
+                <i class="fa fa-barcode icon"></i>
+            <input type="text" name="isbn" value="{{ libro.isbn }}" required>
+            </div>
+            <div class="form-group">
+                <i class="fa fa-info icon"></i>
+            <input type="text" name="editorial" value="{{ libro.editorial }}" required>
+            </div>
+            <div class="form-group">
+                <i class="fa fa-calendar icon"></i>
+  <input type="text" 
+       name="anio" 
+       placeholder="Año (4 dígitos)"
+       pattern="\d{4}"
+       title="Ingrese un año válido de 4 dígitos"
+       required>
+            </div>
+            <div class="form-group">
+                <i class="fa fa-list icon"></i>
+            <input type="number" name="cantidad" value="{{ libro.cantidad }}" min="0" required>
+            </div>
+            <div class="form-group">
+                <i class="fa fa-usd icon"></i>
+            <input type="number" step="0.01" name="precio" value="{{ libro.precio }}" required>
+            </div>
+            <button class="btn" type="submit">Actualizar</button>
+        </form>
+    </div>
+    
+    <a href="/libros" class="btn">Volver a Libros</a>
+</main>
+<footer>
+    <p>&copy; 2025 Nombre de la Empresa. Todos los derechos reservados.</p>
+</footer>
+{% endblock %}
